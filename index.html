@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চাকরির সার্কুলার - Jobs Update BD</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a73e8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* নেভিগেশন */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .install-btn {
+            background: white;
+            color: #667eea;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .install-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* হিরো সেকশন */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        /* ফিল্টার সেকশন */
+        .filter-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+        }
+
+        .filter-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-item label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .filter-item select,
+        .filter-item input {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .filter-item select:focus,
+        .filter-item input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* ট্যাব সেকশন */
+        .tabs-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            bottom: -3px;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-btn:hover {
+            color: #667eea;
+        }
+
+        /* জব কার্ড */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+
+        .job-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .job-badge.govt {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .job-badge.private {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .job-badge.diploma {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+
+        .job-info {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #666;
+        }
+
+        .info-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .deadline {
+            padding: 0.8rem;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 4px;
+            color: #856404;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .deadline.urgent {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        /* এমপ্টি স্টেট */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* লোডিং */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e0e0e0;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ফুটার */
+        footer {
+            background: #333;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .developer-info {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #764ba2;
+        }
+
+        /* রেসপন্সিভ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-group {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+
+            nav .nav-buttons {
+                display: none;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .job-header {
+                flex-direction: column;
+            }
+
+            .job-badge {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+
+        .last-update {
+            text-align: center;
+            color: #666;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- নেভিগেশন বার -->
+    <nav>
+        <div class="container">
+            <div class="logo">📋 চাকরির সার্কুলার</div>
+            <div class="nav-buttons">
+                <button class="install-btn" id="installBtn">অ্যাপ যোগ করুন</button>
+            </div>
+            <div class="menu-icon">☰</div>
+        </div>
+    </nav>
+
+    <!-- হিরো সেকশন -->
+    <section class="hero">
+        <h1>🎯 চাকরির সার্কুলার খুঁজুন সহজে</h1>
+        <p>সকল সরকারি, বেসরকারি এবং ডিপ্লোমা চাকরির সার্কুলার প্রতিদিন স্বয়ংক্রিয় আপডেট</p>
+    </section>
+
+    <!-- ফিল্টার সেকশন -->
+    <div class="filter-section">
+        <div class="filter-group">
+            <div class="filter-item">
+                <label for="jobType">চাকরির ধরন</label>
+                <select id="jobType">
+                    <option value="">সকল ধরনের চাকরি</option>
+                    <option value="govt">সরকারি চাকরি</option>
+                    <option value="private">বেসরকারি চাকরি</option>
+                    <option value="diploma">ডিপ্লোমা (সকল)</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label for="qualification">শিক্ষাগত যোগ্যতা</label>
+                <select id="qualification">
+                    <option value="">সকল শিক্ষাগত যোগ্যতা</option>
+                    <option value="ssc">এসএসসি পাস</option>
+                    <option value="hsc">এইচএসসি পাস</option>
+                    <option value="diploma">ডিপ্লোমা</option>
+                    <option value="graduation">গ্রাজুয়েশন</option>
+                    <option value="masters">মাস্টার্স</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label for="searchKeyword">খুঁজুন</label>
+                <input type="text" id="searchKeyword" placeholder="পদের নাম বা সংস্থা...">
+            </div>
+            <div class="filter-item">
+                <label for="sortBy">সাজান</label>
+                <select id="sortBy">
+                    <option value="deadline">মেয়াদ শেষ (কাছাকাছি প্রথম)</option>
+                    <option value="newest">নতুন (প্রথম)</option>
+                    <option value="oldest">পুরাতন (প্রথম)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- ট্যাব সেকশন -->
+    <div class="tabs-container">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="live">🔴 আজকের লাইভ</button>
+            <button class="tab-btn" data-tab="govt">🏛️ সরকারি চাকরি</button>
+            <button class="tab-btn" data-tab="private">🏢 বেসরকারি চাকরি</button>
+            <button class="tab-btn" data-tab="diploma">📚 ডিপ্লোমা চাকরি</button>
+            <button class="tab-btn" data-tab="all">📋 সকল সার্কুলার</button>
+        </div>
+
+        <!-- লাইভ সার্কুলার -->
+        <div id="live" class="tab-content">
+            <div class="jobs-grid" id="liveJobs"></div>
+        </div>
+
+        <!-- সরকারি চাকরি -->
+        <div id="govt" class="tab-content" style="display:none;">
+            <div class="jobs-grid" id="govtJobs"></div>
+        </div>
+
+        <!-- বেসরকারি চাকরি -->
+        <div id="private" class="tab-content" style="display:none;">
+            <div class="jobs-grid" id="privateJobs"></div>
+        </div>
+
+        <!-- ডিপ্লোমা চাকরি -->
+        <div id="diploma" class="tab-content" style="display:none;">
+            <div class="jobs-grid" id="diplomaJobs"></div>
+        </div>
+
+        <!-- সকল সার্কুলার -->
+        <div id="all" class="tab-content" style="display:none;">
+            <div class="jobs-grid" id="allJobs"></div>
+        </div>
+    </div>
+
+    <div class="last-update">
+        <p>শেষ আপডেট: <span id="lastUpdateTime">লোড হচ্ছে...</span></p>
+    </div>
+
+    <!-- ফুটার -->
+    <footer>
+        <div class="footer-content">
+            <h3>📋 চাকরির সার্কুলার</h3>
+            <p>প্রতিদিন স্বয়ংক্রিয় আপডেট সহ সকল চাকরির সার্কুলার এক জায়গায়</p>
+            
+            <div class="developer-info">
+                <p><strong>ডেভেলপার:</strong> মোঃ শিহাব মাহমুদ</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/mahmud.sb.90" target="_blank">
+                        📘 Facebook
+                    </a>
+                </div>
+            </div>
+
+            <p style="margin-top: 1.5rem; opacity: 0.7;">
+                © ২০২৪ চাকরির সার্কুলার। সকল অধিকার সংরক্ষিত।
+            </p>
+        </div>
+    </footer>
+
+    <!-- সার্ভিস ওয়ার্কার রেজিস্ট্রেশন -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then(() => {
+                console.log('Service Worker রেজিস্ট্রার হয়েছে');
+            });
+        }
+
+        let deferredPrompt;
+        const installBtn = document.getElementById('installBtn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'block';
+        });
+
+        installBtn?.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`ব্যবহারকারী ${outcome}`);
+                deferredPrompt = null;
+            }
+        });
+    </script>
+
+    <!-- মেইন অ্যাপ্লিকেশন স্ক্রিপ্ট -->
+    <script src="app.js"></script>
+</body>
+</html>
